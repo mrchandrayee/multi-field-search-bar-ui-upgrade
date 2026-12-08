@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>Multi-Field Search Bar UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>MULTI-FIELD SEARCH BAR<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo">
+    <h2>BASIC MULTI-FIELD SEARCH BAR</h2>
+    <form class="search-card basic-search" id="basicForm">
+      <label class="search-row keyword-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="basicKeyword" type="search" placeholder="Search Keyword..." aria-label="Search keyword">
+      </label>
+      <div class="select-wrap basic-select">
+        <label class="sr-only" for="basicLocation">Select location</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+        <select id="basicLocation"><option value="">Select Location</option><option>Mumbai</option><option>New Delhi</option><option>Bengaluru</option><option>Gwalior</option></select>
+        <span class="chevron"></span>
+      </div>
+      <div class="select-wrap basic-select">
+        <label class="sr-only" for="basicCategory">Select category</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 10h16M10 4v16"/></svg>
+        <select id="basicCategory"><option value="">Select Category</option><option>Technology</option><option>Business</option><option>Design</option><option>Education</option></select>
+        <span class="chevron"></span>
+      </div>
+      <button class="basic-submit" type="submit">Search</button>
+    </form>
+    <p class="result-note" id="basicResult" aria-live="polite"></p>
+  </section>
+
+  <div class="follow-copy">FOLLOW FOR MORE UI INSPIRATION</div>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM MULTI-FIELD SEARCH BAR</h2>
+    <form class="search-card premium-search" id="premiumForm">
+      <label class="search-row keyword-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="premiumKeyword" type="search" placeholder="Search Keyword..." aria-label="Search keyword">
+      </label>
+      <div class="select-wrap dropdown-field" data-dropdown>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+        <button class="dropdown-trigger" type="button" aria-expanded="false">
+          <span class="dropdown-value">Select Location</span><span class="chevron"></span>
+        </button>
+        <div class="dropdown-menu">
+          <button type="button" data-value="New Delhi"><span class="pin-mini">◆</span>New Delhi</button>
+          <button type="button" data-value="Mumbai"><span class="pin-mini">◆</span>Mumbai</button>
+          <button type="button" data-value="Bengaluru"><span class="pin-mini">◆</span>Bengaluru</button>
+          <button type="button" data-value="Gwalior"><span class="pin-mini">◆</span>Gwalior</button>
+        </div>
+        <input type="hidden" name="location" value="">
+      </div>
+      <div class="select-wrap dropdown-field" data-dropdown>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 10h16M10 4v16"/></svg>
+        <button class="dropdown-trigger" type="button" aria-expanded="false">
+          <span class="dropdown-value">Select Category</span><span class="chevron"></span>
+        </button>
+        <div class="dropdown-menu category-menu">
+          <button type="button" data-value="Technology"><span class="category-symbol">▣</span>Technology</button>
+          <button type="button" data-value="Business"><span class="category-symbol">▰</span>Business</button>
+          <button type="button" data-value="Design"><span class="category-symbol">◆</span>Design</button>
+          <button type="button" data-value="Education"><span class="category-symbol">▤</span>Education</button>
+        </div>
+        <input type="hidden" name="category" value="">
+      </div>
+      <button class="premium-submit" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        Search
+      </button>
+    </form>
+    <p class="result-note premium-result" id="premiumResult" aria-live="polite"></p>
+  </section>
+
+  <section class="results-panel" id="resultsPanel" hidden>
+    <div class="results-heading"><strong>Search Summary</strong><button id="clearResults" type="button">Clear</button></div>
+    <p id="resultsText"></p>
+  </section>
+  <footer>SEARCH EXPERIENCE · BASIC VS PREMIUM</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
